@@ -1,0 +1,40 @@
+[package]
+name = "rustrome"
+description = "A Chrome-style web browser written in Rust, powered by the Servo engine."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "rustrome"
+path = "src/main.rs"
+
+[features]
+default = []
+# Audio and video playback. Needs the GStreamer development packages; see README.
+media = ["servo/media-gstreamer"]
+
+[dependencies]
+rustrome-core.workspace = true
+chrono.workspace = true
+dirs = "6"
+egui = "0.34.3"
+egui-winit = { version = "0.34.3", default-features = false, features = ["clipboard", "wayland", "x11", "links"] }
+egui_glow = { version = "0.34.3", features = ["winit"] }
+env_logger = "0.11"
+euclid = "0.22"
+glow = "0.17"
+http = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+log.workspace = true
+open = "5"
+pollster = "1"
+rfd = "0.18"
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "logging", "std", "tls12"] }
+serde_json.workspace = true
+servo = { version = "0.9.0", features = ["brotli-compression-stream", "geolocation", "subtlecrypto", "webgl", "webgpu"] }
+# Only for `UserStyleSheet`, which `servo` takes as an argument but does not export.
+servo-embedder-traits = "0.9.0"
+url.workspace = true
+winit = "0.30.13"

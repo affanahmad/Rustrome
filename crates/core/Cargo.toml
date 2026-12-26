@@ -1,0 +1,23 @@
+[package]
+name = "rustrome-core"
+description = "Engine-independent browser logic for Rustrome: omnibox, history, bookmarks, downloads, settings and sessions."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+chrono.workspace = true
+data-url = "0.3"
+getrandom = "0.3"
+log.workspace = true
+percent-encoding = "2.3"
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# No "gzip" feature: a download must be saved exactly as the server sent it.
+ureq = { version = "3.6", default-features = false, features = ["platform-verifier", "rustls"] }
+url.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
